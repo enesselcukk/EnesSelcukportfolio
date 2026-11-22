@@ -19,6 +19,7 @@ kotlin {
                 devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {
                     static(rootDirPath)
                     static(projectDirPath)
+                    static("$projectDirPath/static")
                 }
             }
         }
@@ -64,6 +65,10 @@ tasks.register<Copy>("packageCloudflarePages") {
         into("composeResources")
     }
 
+    // Uygulamadan bağımsız statik sayfalar: /app-ads.txt, /karo/privacy/ …
+    // Ana sayfadan link verilmez; mağaza ve AdMob için doğrudan adresle erişilir.
+    from(layout.projectDirectory.dir("static"))
+
     doLast {
         val headersFile = destinationDir.resolve("_headers")
         headersFile.writeText(
@@ -73,6 +78,9 @@ tasks.register<Copy>("packageCloudflarePages") {
 
             /*.wasm
               Content-Type: application/wasm
+
+            /app-ads.txt
+              Content-Type: text/plain; charset=utf-8
             """.trimIndent() + "\n",
         )
     }
