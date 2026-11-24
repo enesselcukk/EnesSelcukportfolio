@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.enesportfolio.core.designsystem.component.OverlineText
 import com.example.enesportfolio.core.designsystem.component.SectionTitle
+import com.example.enesportfolio.core.model.FeaturedGame
 import com.example.enesportfolio.core.model.PortfolioContent
 import com.example.enesportfolio.core.model.ProjectItem
 import com.example.enesportfolio.feature.portfolio.presentation.ui.PersonalProjectCard
@@ -24,17 +25,7 @@ internal fun WorkSection(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        val hasFreelance = content.freelanceProjects.isNotEmpty()
-        if (hasFreelance) {
-            OverlineText(content.copy.freelanceOverline, languageCode = languageCode)
-            SectionTitle(content.copy.freelanceTitle, modifier = Modifier.padding(top = 5.dp, bottom = 16.dp))
-            ProjectGrid(projects = content.freelanceProjects, onOpenLink = onOpenLink, columns = 2)
-        }
-        OverlineText(
-            content.copy.prodOverline,
-            languageCode = languageCode,
-            modifier = Modifier.padding(top = if (hasFreelance) 32.dp else 0.dp),
-        )
+        OverlineText(content.copy.prodOverline, languageCode = languageCode)
         SectionTitle(content.copy.prodTitle, modifier = Modifier.padding(top = 5.dp, bottom = 16.dp))
         ProjectGrid(projects = content.productionProjects, onOpenLink = onOpenLink)
         OverlineText(
@@ -44,6 +35,44 @@ internal fun WorkSection(
         )
         SectionTitle(content.copy.persTitle, modifier = Modifier.padding(top = 5.dp, bottom = 16.dp))
         ProjectGrid(projects = content.personalProjects, onOpenLink = onOpenLink, columns = 2)
+        if (content.featuredGames.isNotEmpty()) {
+            // Kişisel > KMP / CMP'nin altında: Oyunlar · Kendi işim, stüdyo oyunları yan yana
+            SectionTitle(content.copy.studioTitle, modifier = Modifier.padding(top = 32.dp, bottom = 16.dp))
+            GameGrid(games = content.featuredGames, onOpenLink = onOpenLink)
+        }
+    }
+}
+
+@Composable
+private fun GameGrid(
+    games: List<FeaturedGame>,
+    onOpenLink: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val stacked = maxWidth < PortfolioLayout.StackBreakpoint
+        if (stacked) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                games.forEach { game -> FeaturedGameCard(game = game, onOpenLink = onOpenLink, compact = true) }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                games.chunked(2).forEach { row ->
+                    // IntrinsicSize kullanılmıyor: kart içindeki BoxWithConstraints intrinsic ölçümü desteklemez
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        row.forEach { game ->
+                            FeaturedGameCard(
+                                game = game,
+                                onOpenLink = onOpenLink,
+                                compact = true,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        if (row.size == 1) Spacer(modifier = Modifier.weight(1f))
+                    }
+                }
+            }
+        }
     }
 }
 
