@@ -42,15 +42,14 @@ import com.example.enesportfolio.core.designsystem.component.ChipRow
 import com.example.enesportfolio.core.designsystem.theme.Palette
 import com.example.enesportfolio.core.model.FeaturedGame
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.Res
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.mesk_1_intro
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.mesk_2_heritage
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.mesk_3_modern
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.mesk_4_mymusic
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.mesk_icon
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_1_intro
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_2_cats
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_3_horror
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_4_arcade
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_icon
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.karo_1_intro
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.karo_2_gameplay
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.karo_3_themes
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.karo_4_screens
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.karo_icon
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.DrawableResource
@@ -70,13 +69,13 @@ private class GameGallery(
 )
 
 private fun galleryFor(id: String): GameGallery? = when (id) {
-    "mesk" -> GameGallery(
-        icon = Res.drawable.mesk_icon,
+    "blobeat" -> GameGallery(
+        icon = Res.drawable.blobeat_icon,
         screenshots = listOf(
-            Res.drawable.mesk_1_intro,
-            Res.drawable.mesk_2_heritage,
-            Res.drawable.mesk_3_modern,
-            Res.drawable.mesk_4_mymusic,
+            Res.drawable.blobeat_1_intro,
+            Res.drawable.blobeat_2_cats,
+            Res.drawable.blobeat_3_horror,
+            Res.drawable.blobeat_4_arcade,
         ),
     )
     "karo" -> GameGallery(
@@ -85,7 +84,6 @@ private fun galleryFor(id: String): GameGallery? = when (id) {
             Res.drawable.karo_1_intro,
             Res.drawable.karo_2_gameplay,
             Res.drawable.karo_3_themes,
-            Res.drawable.karo_4_screens,
         ),
     )
     else -> null
