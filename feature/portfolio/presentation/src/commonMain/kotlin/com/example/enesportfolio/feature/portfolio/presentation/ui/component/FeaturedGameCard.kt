@@ -43,9 +43,10 @@ import com.example.enesportfolio.core.designsystem.theme.Palette
 import com.example.enesportfolio.core.model.FeaturedGame
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.Res
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_1_intro
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_2_cats
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_3_horror
-import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_4_arcade
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_2_festival
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_3_chickens
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_4_horror
+import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_5_arcade
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.blobeat_icon
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.karo_1_intro
 import com.example.enesportfolio.feature.portfolio.presentation.generated.resources.karo_2_gameplay
@@ -73,9 +74,10 @@ private fun galleryFor(id: String): GameGallery? = when (id) {
         icon = Res.drawable.blobeat_icon,
         screenshots = listOf(
             Res.drawable.blobeat_1_intro,
-            Res.drawable.blobeat_2_cats,
-            Res.drawable.blobeat_3_horror,
-            Res.drawable.blobeat_4_arcade,
+            Res.drawable.blobeat_2_festival,
+            Res.drawable.blobeat_3_chickens,
+            Res.drawable.blobeat_4_horror,
+            Res.drawable.blobeat_5_arcade,
         ),
     )
     "karo" -> GameGallery(
