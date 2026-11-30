@@ -127,7 +127,6 @@ internal object PortfolioCopyData {
     noteMoreWhen = "More",
     note3 = "Design patterns in Compose, and the rest on Medium",
     footerFocus = "Focused on architecture, server-driven UI, and mobile security.",
-    footerKaroPrivacy = "Karo Privacy Policy",
   )
 
   private val turkishCopy = PortfolioCopy(
@@ -245,7 +244,6 @@ internal object PortfolioCopyData {
     noteMoreWhen = "Diğer",
     note3 = "Jetpack Compose'da tasarım kalıpları ve Medium'daki diğer yazılar",
     footerFocus = "Mimari, sunucu güdümlü arayüz ve mobil güvenlik üzerine production iş.",
-    footerKaroPrivacy = "Karo Gizlilik Politikası",
   )
 
   private val skillGroups = listOf(

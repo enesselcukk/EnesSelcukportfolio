@@ -18,6 +18,4 @@ object Links {
     const val Note1 = "https://medium.com/@enesselcuk/androidde-local-first-offline-first-mimarisi-jetpack-compose-room-ve-workmanager-ile-ca797caf0a89"
     const val Note2 = "https://medium.com/@enesselcuk/workmanager-on-modern-android-architectural-standards-and-best-practices-6f33020f1058"
     const val Note3 = "https://medium.com/@enesselcuk"
-    const val KaroPrivacy = "https://enesselcuk.com/karo/privacy/"
-    const val AppAds = "https://enesselcuk.com/app-ads.txt"
 }

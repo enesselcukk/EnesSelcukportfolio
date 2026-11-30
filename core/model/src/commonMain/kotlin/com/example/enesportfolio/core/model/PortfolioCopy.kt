@@ -109,7 +109,6 @@ data class PortfolioCopy(
     val noteMoreWhen: String,
     val note3: String,
     val footerFocus: String,
-    val footerKaroPrivacy: String,
 )
 
 data class SkillGroup(
