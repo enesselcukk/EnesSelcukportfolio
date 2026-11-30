@@ -50,26 +50,18 @@ private fun GameGrid(
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val stacked = maxWidth < PortfolioLayout.StackBreakpoint
-        if (stacked) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                games.forEach { game -> FeaturedGameCard(game = game, onOpenLink = onOpenLink, compact = true) }
-            }
-        } else {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                games.chunked(2).forEach { row ->
-                    // IntrinsicSize kullanılmıyor: kart içindeki BoxWithConstraints intrinsic ölçümü desteklemez
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        row.forEach { game ->
-                            FeaturedGameCard(
-                                game = game,
-                                onOpenLink = onOpenLink,
-                                compact = true,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                        if (row.size == 1) Spacer(modifier = Modifier.weight(1f))
+        val columns = when {
+            maxWidth < PortfolioLayout.CompactBreakpoint -> 1
+            maxWidth < PortfolioLayout.StackBreakpoint -> 2
+            else -> 3
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            games.chunked(columns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    row.forEach { game ->
+                        FeaturedGameCard(game = game, onOpenLink = onOpenLink, modifier = Modifier.weight(1f))
                     }
+                    repeat(columns - row.size) { Spacer(modifier = Modifier.weight(1f)) }
                 }
             }
         }

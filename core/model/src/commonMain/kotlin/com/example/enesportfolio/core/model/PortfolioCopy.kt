@@ -86,6 +86,8 @@ data class PortfolioCopy(
     val karoPointThree: String,
     val inDevelopment: String,
     val inTesting: String,
+    val squeezooTagline: String,
+    val squeezooDescription: String,
     val prodOverline: String,
     val prodTitle: String,
     val app1: String,
