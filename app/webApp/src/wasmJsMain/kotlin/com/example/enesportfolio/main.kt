@@ -20,7 +20,7 @@ fun main() {
             PortfolioApp()
         }
     }
-    document.title = "Enes Selçuk — Android Developer"
+    document.title = "Enes Selçuk — Mobile Software Engineer"
 }
 
 private fun portfolioUriHandler(): UriHandler =

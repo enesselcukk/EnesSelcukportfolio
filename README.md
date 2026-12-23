@@ -1,6 +1,6 @@
 # Enes Selçuk — Portfolio
 
-Personal portfolio site for Enes Selçuk, Android developer focused on Jetpack Compose and Compose Multiplatform.
+Personal portfolio site for Enes Selçuk, mobile software engineer focused on Android, Kotlin Multiplatform and Compose Multiplatform.
 
 **Live site:** [enesselcuk.com](https://enesselcuk.com)
 
